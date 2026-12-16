@@ -56,19 +56,17 @@ npm test
 
 ## Skill Catalog
 
-> **Adapter Status**: The core harness (`_shared/`, `hooks/`, `module-flow`, `examples/`, `tests/`, `demo/`) is verified by `npm test` and `npm run demo`. The `figma-to-code` and `openapi-to-code` adapter `scripts/` are reference templates migrated from [`stack/vue3-mastergo-yunxiao`](https://github.com/willnie9/agent-skills/tree/stack/vue3-mastergo-yunxiao) (marked **WIP / Reference** until wired to your Figma/OpenAPI MCP or REST endpoints).
-
-| Skill | Track | Status | Purpose |
-| --- | --- | --- | --- |
-| `module-flow` | Feature Delivery | Ready | Orchestrates Stage A → B → C → A.recall → D |
-| `figma-to-code` | Design Input (Stage A) | WIP / Reference | Extracts Figma node trees, tokens, and assets via Figma MCP / REST API |
-| `openapi-to-code` | API Input (Stage B) | WIP / Reference | Generates TypeScript types, API clients, and mocks from OpenAPI 3.x |
-| `frontend-page-design` | UI Implementation (Stage C) | Reference | Scaffolds React + Tailwind CSS + shadcn/ui pages and routes |
-| `figma-subdsl-package` | Pre-stage | WIP / Reference | Packages Figma child node trees and screenshots |
-| `backend-gap-mock-plan` | Pre-stage | Ready | Analyzes backend API gaps and writes mock-first plans |
-| `jira-bug-fix` | Bug Fix (Track B) | Reference | Fetches Jira tickets, locates root cause, applies minimal fix |
-| `playwright-skill` | Browser Base | Ready | Drives MCP browser actions, screenshots, and smoke checks |
-| `auto-ui-explorer` | E2E Verification (Stage D) | Ready | Module-level UI exploration and regression checks |
+| Skill | Track | Purpose |
+| --- | --- | --- |
+| `module-flow` | Feature Delivery | Orchestrates Stage A → B → C → A.recall → D |
+| `figma-to-code` | Design Input (Stage A) | Extracts Figma node trees, tokens, and assets via Figma MCP / REST API |
+| `openapi-to-code` | API Input (Stage B) | Generates TypeScript types, API clients, and mocks from OpenAPI 3.x |
+| `frontend-page-design` | UI Implementation (Stage C) | Scaffolds React + Tailwind CSS + shadcn/ui pages and routes |
+| `figma-subdsl-package` | Pre-stage | Packages Figma child node trees and screenshots |
+| `backend-gap-mock-plan` | Pre-stage | Analyzes backend API gaps and writes mock-first plans |
+| `jira-bug-fix` | Bug Fix (Track B) | Fetches Jira tickets, locates root cause, applies minimal fix |
+| `playwright-skill` | Browser Base | Drives MCP browser actions, screenshots, and smoke checks |
+| `auto-ui-explorer` | E2E Verification (Stage D) | Module-level UI exploration and regression checks |
 
 ---
 

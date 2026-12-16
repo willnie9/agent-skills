@@ -14,6 +14,9 @@ const HOOK_SOURCE_READ = path.join(ROOT, 'hooks/enforce-source-read.mjs');
 const HOOK_ROUGH_FIRST = path.join(ROOT, 'hooks/enforce-rough-first.mjs');
 const HOOK_JIRA_COMMENT = path.join(ROOT, 'hooks/validate-jira-comment.mjs');
 const PARSE_URLS = path.join(ROOT, '_shared/lib/parse-urls.mjs');
+const PARSE_FIGMA = path.join(ROOT, 'figma-to-code/scripts/parse-figma.mjs');
+const PARSE_OPENAPI = path.join(ROOT, 'openapi-to-code/scripts/parse-openapi.mjs');
+const DOM_TREE_SCHEMA = path.join(ROOT, 'figma-to-code/schemas/dom-tree-v1.schema.json');
 
 function runScript(script, args = [], { env, input } = {}) {
   return spawnSync(process.execPath, [script, ...args], {
@@ -166,4 +169,86 @@ test('validate-jira-comment blocks empty body and allows non-matching tools', ()
     input: { tool_name: 'Read', tool_input: {} },
   });
   assert.equal(ignored.status, 0);
+});
+
+test('parse-figma converts Figma node JSON into schema-valid dom-tree.json', (t) => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'figma-test-'));
+  t.after(() => fs.rmSync(tmpDir, { recursive: true, force: true }));
+
+  const figmaInput = path.join(tmpDir, 'figma-node.json');
+  const domOut = path.join(tmpDir, 'dom-tree.json');
+  fs.writeFileSync(
+    figmaInput,
+    JSON.stringify({
+      nodes: {
+        '1:2': {
+          document: {
+            id: '1:2',
+            name: 'SummaryCard',
+            type: 'FRAME',
+            layoutMode: 'VERTICAL',
+            itemSpacing: 12,
+            absoluteBoundingBox: { width: 320, height: 140 },
+            fills: [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }],
+            children: [
+              {
+                id: '1:3',
+                name: 'Title',
+                type: 'TEXT',
+                characters: 'Active Users',
+                style: { fontSize: 16, fontWeight: 600 },
+              },
+            ],
+          },
+        },
+      },
+    }),
+  );
+
+  const res = runScript(PARSE_FIGMA, [figmaInput, domOut]);
+  assert.equal(res.status, 0, res.stderr);
+
+  const valid = runScript(VALIDATOR, [domOut, DOM_TREE_SCHEMA]);
+  assert.equal(valid.status, 0, valid.stderr);
+});
+
+test('parse-openapi generates types.ts, api.ts, and mock.ts from OpenAPI 3.0 spec', (t) => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'openapi-test-'));
+  t.after(() => fs.rmSync(tmpDir, { recursive: true, force: true }));
+
+  const specPath = path.join(tmpDir, 'openapi.json');
+  const outDir = path.join(tmpDir, 'out');
+  fs.writeFileSync(
+    specPath,
+    JSON.stringify({
+      openapi: '3.0.3',
+      components: {
+        schemas: {
+          User: {
+            type: 'object',
+            required: ['id', 'email'],
+            properties: { id: { type: 'string' }, email: { type: 'string' } },
+          },
+        },
+      },
+      paths: {
+        '/users': {
+          get: {
+            operationId: 'listUsers',
+            responses: {
+              '200': {
+                content: { 'application/json': { schema: { $ref: '#/components/schemas/User' } } },
+              },
+            },
+          },
+        },
+      },
+    }),
+  );
+
+  const res = runScript(PARSE_OPENAPI, [specPath, outDir]);
+  assert.equal(res.status, 0, res.stderr);
+  assert.match(fs.readFileSync(path.join(outDir, 'types.ts'), 'utf-8'), /interface User/);
+  assert.match(fs.readFileSync(path.join(outDir, 'api.ts'), 'utf-8'), /function listUsers/);
+  assert.match(fs.readFileSync(path.join(outDir, 'mock.ts'), 'utf-8'), /GET \/users/);
 });
