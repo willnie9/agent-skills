@@ -14,7 +14,11 @@
     "componentsUsed": ["el-table", "el-pagination", "el-form", "el-dialog", "el-button"]
   },
   "issues": [
-    "4 个 TODO(perm) 占位符待后端分配权限码后替换"
+    {
+      "type": "permission",
+      "location": "src/views/<module>/Index.vue",
+      "todo": "4 个 TODO(perm) 占位符待后端分配权限码后替换"
+    }
   ],
   "artifacts": {
     "new": [

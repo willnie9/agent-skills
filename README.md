@@ -2,12 +2,24 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Skills](https://img.shields.io/badge/Skills-9-blue.svg)](#skill-清单)
+[![CI](https://github.com/willnie9/agent-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/willnie9/agent-skills/actions/workflows/ci.yml)
 [![Framework](https://img.shields.io/badge/Framework-Claude%20Code-green.svg)](https://docs.anthropic.com/claude-code)
 [![Stack](https://img.shields.io/badge/Stack-Vue3%20%7C%20Element%20Plus%20%7C%20Vite-orange.svg)](#两层架构架构通用实现可换)
+
+**中文** | [English](./README.en.md)
 
 **面向前端工程化研发的 AI Skill 体系——「模块开发」与「Bug 修复 / 浏览器验证」两条平行主线，按需独立触发或自由组合。**
 
 用 **JSON Schema 硬契约 + Harness Hook 拦截 + Stage Gate 门禁** 替代纯 prompt 约束——上下文越长 AI 越漂移，单靠 prompt 约束不可靠，必须把约束做进 harness 层。
+
+## 本地零依赖快速体验（Quick Demo）
+
+无需 MasterGo / YApi / 云效账号即可在本地直接体验 Schema 校验、Stage Gate 门禁与 Hook 拦截（要求 Node.js >= 20）：
+
+```bash
+npm run demo
+npm test
+```
 
 ## 为什么需要这个
 
