@@ -11,11 +11,11 @@
         ]
       },
       {
-        "matcher": "mcp__aliyun-yunxiao__create_work_item_comment",
+        "matcher": "mcp__jira__add_comment|mcp__atlassian__jira_add_comment",
         "hooks": [
           {
             "type": "command",
-            "command": "node $CLAUDE_PROJECT_DIR/.claude/hooks/validate-yunxiao-comment.mjs"
+            "command": "node $CLAUDE_PROJECT_DIR/.claude/hooks/validate-jira-comment.mjs"
           }
         ]
       },

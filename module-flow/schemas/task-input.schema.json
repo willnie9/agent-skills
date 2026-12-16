@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://internal/skills/module-flow/task-input.schema.json",
+  "$id": "https://agent-skills.dev/schemas/module-flow/task-input.schema.json",
   "title": "PROJECT-TASK 任务指令",
   "description": "module-flow Step 1 解析后的结构化任务指令。字段格式详见 references/task-template.md。",
   "type": "object",

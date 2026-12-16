@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://internal/skills/_shared/module-code.schema.json",
+  "$id": "https://agent-skills.dev/schemas/_shared/module-code.schema.json",
   "title": "MODULE_CODE 权限编码",
   "description": "项目通用 MODULE_CODE 枚举常量,frontend-page-design 注册路由/菜单时用。新模块未分配前用 WORKBENCH 兜底 + TODO(perm) 注释。",
   "type": "string",

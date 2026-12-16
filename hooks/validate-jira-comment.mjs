@@ -1,24 +1,39 @@
 #!/usr/bin/env node
-// PreToolUse on mcp__aliyun-yunxiao__create_work_item_comment:
-// 读取 yunxiao-bug-fix/config/yunxiao-comment.schema.json 的 rules 数组,
-// 逐条执行校验规则。任一失败 → exit 2 block。
-// 改规则只动 schema 文件,不需要动本 hook。
+// PreToolUse on Jira comment tool:
+// Reads jira-bug-fix/config/jira-comment.schema.json rules array and validates comment format.
+// Any rule failure -> exit 2 block.
 
+import fs from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { readStdinJson, readJson, block, pass, SKILLS_ROOT } from './_lib.mjs'
+
+const JIRA_COMMENT_TOOLS = new Set([
+  'mcp__jira__add_comment',
+  'mcp__atlassian__jira_add_comment',
+  'jira_add_comment',
+])
 
 const evt = await readStdinJson()
 const toolName = evt.tool_name || evt.toolName || ''
-if (toolName !== 'mcp__aliyun-yunxiao__create_work_item_comment') pass()
+if (!JIRA_COMMENT_TOOLS.has(toolName)) pass()
 
-const schemaPath = path.join(SKILLS_ROOT, 'yunxiao-bug-fix', 'config', 'yunxiao-comment.schema.json')
+const installedSchemaPath = path.join(SKILLS_ROOT, 'jira-bug-fix', 'config', 'jira-comment.schema.json')
+const repoSchemaPath = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '..',
+  'jira-bug-fix',
+  'config',
+  'jira-comment.schema.json',
+)
+const schemaPath = fs.existsSync(installedSchemaPath) ? installedSchemaPath : repoSchemaPath
 const schema = readJson(schemaPath)
-if (!schema) pass()  // schema 读不到就放行，hook 写错不卡正常工作流
+if (!schema) pass()
 
 const input = evt.tool_input || evt.toolInput || {}
-const content = (input.content || '').trim()
+const content = (input.body || input.content || '').trim()
 
-if (!content) block('云效评论 content 不能为空')
+if (!content) block('Jira comment body cannot be empty')
 
 // 逃生口：首行含 skipMarker 则跳过全部校验（临时发简评论用）
 const skipMarker = schema.skipMarker || '[skip-template]'
@@ -36,10 +51,10 @@ for (const rule of rules) {
 
 if (failures.length) {
   block(
-    `云效评论校验失败 (${failures.length} 条规则不通过):\n` +
+    `Jira comment validation failed (${failures.length} rule(s)):\n` +
     failures.map(f => `  • ${f}`).join('\n') + '\n\n' +
-    `规则源: ${path.relative(process.cwd(), schemaPath)}\n` +
-    `修正后重新调用 create_work_item_comment。`
+    `Schema: ${path.relative(process.cwd(), schemaPath)}\n` +
+    `Fix the comment and retry.`
   )
 }
 

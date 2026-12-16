@@ -8,7 +8,7 @@
 
 - [Claude Code](https://docs.anthropic.com/claude-code) 已安装并配置
 - Node.js >= 18
-- 业务项目使用 Vue 3 + Element Plus（其他栈可替换实现层脚本）
+- 业务项目使用 React + Tailwind CSS + shadcn/ui（其他栈可替换实现层脚本）
 
 ### 安装步骤
 
@@ -24,13 +24,13 @@ mkdir -p .claude/hooks .claude/skills .claude/state .claude/results
 
 # 4. 复制 skills（全部或按需选择）
 cp -r /tmp/agent-skills/module-flow           .claude/skills/
-cp -r /tmp/agent-skills/mastergo-subdsl-package .claude/skills/
+cp -r /tmp/agent-skills/figma-subdsl-package .claude/skills/
 cp -r /tmp/agent-skills/backend-gap-mock-plan .claude/skills/
-cp -r /tmp/agent-skills/master-go-to-code     .claude/skills/
-cp -r /tmp/agent-skills/yapi-to-code          .claude/skills/
+cp -r /tmp/agent-skills/figma-to-code     .claude/skills/
+cp -r /tmp/agent-skills/openapi-to-code          .claude/skills/
 cp -r /tmp/agent-skills/frontend-page-design  .claude/skills/
 cp -r /tmp/agent-skills/playwright-skill      .claude/skills/
-cp -r /tmp/agent-skills/yunxiao-bug-fix       .claude/skills/
+cp -r /tmp/agent-skills/jira-bug-fix       .claude/skills/
 cp -r /tmp/agent-skills/auto-ui-explorer      .claude/skills/
 cp -r /tmp/agent-skills/_shared               .claude/skills/
 
@@ -44,8 +44,8 @@ cp /tmp/agent-skills/hooks/*.mjs  .claude/hooks/
 # 7. 配置 Claude Code settings（把 settings.sample.json 合并到 .claude/settings.json）
 cp /tmp/agent-skills/settings.sample.json .claude/settings.json
 
-# 8. 安装 master-go-to-code 依赖
-cd .claude/skills/master-go-to-code && npm install && cd -
+# 8. 安装 figma-to-code 依赖
+cd .claude/skills/figma-to-code && npm install && cd -
 
 # 9. 配置 playwright-skill（复制示例配置后按你的项目修改）
 cp .claude/skills/playwright-skill/config/playwright-skill.config.example.json \
@@ -81,8 +81,8 @@ cp .claude/skills/playwright-skill/config/credentials.local.example.json \
 # 检查 hooks 语法
 for f in .claude/hooks/*.mjs; do node --check "$f" && echo "$f OK"; done
 
-# 检查 master-go-to-code 依赖
-node -e "import('.claude/skills/master-go-to-code/node_modules/sharp/lib/index.js').then(() => console.log('sharp OK'))"
+# 检查 figma-to-code 依赖
+node -e "import('.claude/skills/figma-to-code/node_modules/sharp/lib/index.js').then(() => console.log('sharp OK'))"
 ```
 
 ---
@@ -112,7 +112,7 @@ node -e "import('.claude/skills/master-go-to-code/node_modules/sharp/lib/index.j
 ## Hook 规则
 
 - Hook 写错了不应该卡住正常工作流——`_lib.mjs` 里的约定：推断不出目标就 `pass()`，只在命中拦截规则时 `block()`
-- 改评论校验规则只动 `yunxiao-bug-fix/config/yunxiao-comment.schema.json`，不需要动 hook 代码
+- 改评论校验规则只动 `jira-bug-fix/config/yunxiao-comment.schema.json`，不需要动 hook 代码
 - 新增 hook 需要同步更新 `settings.sample.json` 和 `hooks/README.md`
 
 ## 提交规范

@@ -10,13 +10,13 @@
 
 | 输入目标 | 调用与结束位置 |
 |---|---|
-| 只整理设计稿 / 出交付包 / 递归细查 | `mastergo-subdsl-package`；交付设计包即结束 |
+| 只整理设计稿 / 出交付包 / 递归细查 | `figma-subdsl-package`；交付设计包即结束 |
 | 只分析后端缺口 / 出接口方案 | `backend-gap-mock-plan`；读取需求或设计包和代码，交付方案即结束 |
 | 整理设计并出后端方案 | 上述两个 skill 顺序执行，交付文档即结束 |
 | 开发功能且后端未就绪，先 Mock | 按需出包 → 后端分析 → 现有 A/C/A.recall/D 开发阶段 |
 | 已有设计包和方案，继续开发 | 核对并复用文档；Stage A 仍生成并校验代码实现所需的 dom-tree / svg-paths |
 
-单独文档任务不要求开发场景、YApi 或浏览器配置。只给链接、目标不明时先明确目标；auto 不扩大范围。字段及衔接见 [目标分流规则](../module-flow/references/intent-routing.md)。
+单独文档任务不要求开发场景、OpenAPI 或浏览器配置。只给链接、目标不明时先明确目标；auto 不扩大范围。字段及衔接见 [目标分流规则](../module-flow/references/intent-routing.md)。
 
 ## 场景速查决策树（目标为开发时）
 
@@ -28,7 +28,7 @@ mastergo URL,没 yapi                      → 场景 2 完整新模块(无接�
 mastergo URL + "xxx 增量"                  → 场景 3 增量
 mastergo URL + "xxx 迭代"                  → 场景 4 迭代
 mastergo URL + "xxx 重构"                  → 场景 5 重构
-云效链接 / "修 bug"                        → 场景 6 云效 Bug
+Jira链接 / "修 bug"                        → 场景 6 Jira Bug
 "跑一遍测试" / "E2E" / "全量回归"          → 场景 7 E2E 回归
 ```
 
@@ -46,11 +46,11 @@ mastergo URL + "xxx 重构"                  → 场景 5 重构
 | Step 0 | 自检 MCP/Git/skills | — | git status 干净 | 不干净 → 提示用户 commit,可 --dirty-ok 跳 |
 | Step 2 | 拉 DSL 顶层推 module/pagePath/imgDir | — | DSL 顶层可读 | MCP 失败 → 停 |
 | Step 3 | 展示执行计划等用户确认(auto 跳) | — | — | — |
-| Stage A | master-go-to-code 拉资源 + 精修 dom-tree.json | `.claude/results/<m>/stage-a-report.json` + `<outDir>/dom-tree.json` | validate-dom-tree.mjs 退出码 0 | schema 错 → 停 |
+| Stage A | figma-to-code 拉资源 + 精修 dom-tree.json | `.claude/results/<m>/stage-a-report.json` + `<outDir>/dom-tree.json` | validate-dom-tree.mjs 退出码 0 | schema 错 → 停 |
 | Gate A→C | stage-gate 检查 stage-a-report + dom-tree 存在 | — | verdict=pass | 缺产物 → 停 |
-| Stage B | yapi-to-code 拉接口推 TS 写文件 | `<cacheDir>/<m>/{define,api}.ts` + `.claude/results/<m>/yapi-report.json` | validate-define 退出码 0 | warn 不阻断,fail 停 |
+| Stage B | openapi-to-code 拉接口推 TS 写文件 | `<cacheDir>/<m>/{define,api}.ts` + `.claude/results/<m>/yapi-report.json` | validate-define 退出码 0 | warn 不阻断,fail 停 |
 | Gate A&B→C | stage-gate 同时检查 A 和 B | — | 两份 verdict 都 ≥ warn | 缺任一 → 停 |
-| Stage C | frontend-page-design 组装 Vue(mode=new) | `<viewsDir>/<m>/Index.vue` + 子组件 + 路由 3 处 + 菜单 +1 + `.claude/results/<m>/stage-c-report.json` | vue-tsc 0 error(auto 不阻断) | 文件冲突仍三选 |
+| Stage C | frontend-page-design 组装 Vue(mode=new) | `<viewsDir>/<m>/Index.vue` + 子组件 + 路由 3 处 + 菜单 +1 + `.claude/results/<m>/stage-c-report.json` | tsc --noEmit 0 error(auto 不阻断) | 文件冲突仍三选 |
 | Gate C→A.recall | stage-gate 检查 stage-c-report + Index.vue 存在 | — | verdict=pass/warn | 缺 → 停 |
 | Stage A.recall | compare-tokens.mjs 跑 DSL diff | `.claude/results/<m>/token-diff-report.json` | 7 类 token 对比 | 关键漏写 auto 尝试修,修不了写 issues |
 | Gate A.recall→D | stage-gate 检查 token-diff-report | — | verdict ≥ warn | 缺 → 停 |
@@ -101,7 +101,7 @@ mastergo URL + "xxx 重构"                  → 场景 5 重构
 | Stage A | 同场景 1(拉新设计稿) | dom-tree.json | — | — |
 | Gate A→C | 同 | — | — | — |
 | Stage B | **可选**:用户给新 yapi 才跑 | yapi-report.json | — | 没给跳过 |
-| Stage C | frontend-page-design(mode=**incremental**) | 加新子组件 + 改现有 Index.vue 加 import(**不动路由菜单**) | vue-tsc | 同 |
+| Stage C | frontend-page-design(mode=**incremental**) | 加新子组件 + 改现有 Index.vue 加 import(**不动路由菜单**) | tsc --noEmit | 同 |
 | Gate C→A.recall | 同 | — | — | — |
 | Stage A.recall | DSL diff 现有 Vue + 新子组件 | token-diff-report.json | — | — |
 | Gate A.recall→D | 同 | — | — | — |
@@ -127,7 +127,7 @@ mastergo URL + "xxx 重构"                  → 场景 5 重构
 | Gate A→C | 同 | — | — | — |
 | Stage B | **yapi 复用现有 api.ts**(读现有 define.ts) | 复用判定:接通/字段缺/全错 | — | 字段对不上 → 用默认数据 + 警告 |
 | Gate A&B→C | 同 | — | — | — |
-| Stage C | frontend-page-design(mode=**iterate**) | **精准 Edit 现有 Vue 局部**(不全替换) | vue-tsc | 同 |
+| Stage C | frontend-page-design(mode=**iterate**) | **精准 Edit 现有 Vue 局部**(不全替换) | tsc --noEmit | 同 |
 | Gate C→A.recall | 同 | — | — | — |
 | Stage A.recall | DSL diff | token-diff-report.json | — | — |
 | Gate A.recall→D | 同 | — | — | — |
@@ -151,9 +151,9 @@ mastergo URL + "xxx 重构"                  → 场景 5 重构
 | **Step 1.5** | **e2e 定位** | 同 | 同 | 同 |
 | Stage A | 拉新设计稿 | dom-tree.json | — | — |
 | Gate A→C | 同 | — | — | — |
-| Stage B | yapi-to-code 新生成(覆盖现有 api.ts) | 新 define.ts/api.ts + 旧文件 .bak 备份 | validate-define | 同 |
+| Stage B | openapi-to-code 新生成(覆盖现有 api.ts) | 新 define.ts/api.ts + 旧文件 .bak 备份 | validate-define | 同 |
 | Gate A&B→C | 同 | — | — | — |
-| Stage C | frontend-page-design(mode=**refactor**) | **替换 Index.vue 内容**,保留文件路径 / 保留路由 / 保留菜单 | vue-tsc | 同 |
+| Stage C | frontend-page-design(mode=**refactor**) | **替换 Index.vue 内容**,保留文件路径 / 保留路由 / 保留菜单 | tsc --noEmit | 同 |
 | Gate C→A.recall | 同 | — | — | — |
 | Stage A.recall | DSL diff | token-diff-report.json | — | — |
 | Gate A.recall→D | 同 | — | — | — |
@@ -164,9 +164,9 @@ mastergo URL + "xxx 重构"                  → 场景 5 重构
 
 ---
 
-## 场景 6 · 云效 Bug 修复
+## 场景 6 · Jira Bug 修复
 
-**触发**:用户贴云效链接(2 种 URL 形态) / 自然语言"修 bug" / 多 bug 一起改
+**触发**:用户贴Jira链接(2 种 URL 形态) / 自然语言"修 bug" / 多 bug 一起改
 
 ### 6a · URL 形态识别
 
@@ -189,9 +189,9 @@ mastergo URL + "xxx 重构"                  → 场景 5 重构
 | 5 | 出修复方案让用户过目 → 改代码(Edit) | git diff 非空 | code-changed.json verdict=pass | diff 为空 → 报"没改成"停;auto 跳确认 |
 | 6 | 弹 A/B/C/D 让用户选 | — | — | auto 强制选 C |
 | 7 | 选 A/C 用 MCP 浏览器验证(按 playwright-skill SKILL.md §3) | `.claude/skills/playwright-skill/runtime/screenshots/<bug-id>-verify*.png` + Claude 汇报通过/失败 | 汇报结果 | verdict=fail → auto 停下问用户 |
-| 8 | 选 B/C + verdict=pass → 回写云效:① update_work_item ② create_work_item_comment ③ create_workitem_attachment(传截图) | 云效状态变 + 评论 + 附件 | MCP 返回 200 | update 失败重试 1 次,附件失败记 warning |
+| 8 | 选 B/C + verdict=pass → 回写Jira:① update_work_item ② create_work_item_comment ③ create_workitem_attachment(传截图) | Jira状态变 + 评论 + 附件 | MCP 返回 200 | update 失败重试 1 次,附件失败记 warning |
 | 9 | 结束 + 落 `.claude/results/bug-fix-<id>.json` 报告 | bug-fix 报告 | — | — |
-| 10 | 简短汇报"<BUG-ID> 已修复/验证通过/云效已更新" | 控制台 | — | — |
+| 10 | 简短汇报"<BUG-ID> 已修复/验证通过/Jira已更新" | 控制台 | — | — |
 
 ### 6c · 多 bug Auto 批处理(4 Phase)
 
@@ -199,7 +199,7 @@ mastergo URL + "xxx 重构"                  → 场景 5 重构
 |---|---|---|
 | Phase 1 | 批量改代码:N 个 bug 各走 Step 1-6(只改不验证不回写) | 每个 bug 各产 code-changed.json |
 | Phase 2 | 批量验证:每个 bug 用 MCP `browser_*` 工具按 playwright-skill SKILL.md §3 操作并截图 | 各 bug 在 `.claude/skills/playwright-skill/runtime/screenshots/<bug-id>-verify-*.png` 下产截图 |
-| Phase 3 | 验证 pass 的统一回写云效(并行调 MCP):状态+评论+截图附件 | 各 yunxiao-updated.json |
+| Phase 3 | 验证 pass 的统一回写Jira(并行调 MCP):状态+评论+截图附件 | 各 yunxiao-updated.json |
 | Phase 4 | 验证 fail 的停下问用户:"BUG-X 验证未通过(原因),回写吗?" | 用户决定 |
 
 **最终汇总**:`✅ 4/5 通过自动回写 / ⚠️ 1/5 待用户决定`
@@ -209,7 +209,7 @@ mastergo URL + "xxx 重构"                  → 场景 5 重构
 | 安全网 | 触发 | 行为 |
 |---|---|---|
 | 验证 fail | Claude MCP 操作汇报失败 | **停下问用户**,不默认回写,代码保留不动 |
-| 云效 update 失败 | MCP 错 | 重试 1 次,仍失败报告,代码不动 |
+| Jira update 失败 | MCP 错 | 重试 1 次,仍失败报告,代码不动 |
 | 截图附件上传失败 | MCP 错 | 记 warning,不影响主流程 |
 | 任何环节抛异常 | crash | bug-fix-report.json verdict=fail + stack trace |
 

@@ -1,6 +1,6 @@
 ---
 name: frontend-page-design
-description: Vue 3 前端模块组装器。把 master-go-to-code 产出的 dom-tree.json + yapi-to-code 产出的 define.ts/api.ts 组装为完整模块(Vue SFC + 路由 + 菜单 + Hooks + 子组件),严格遵循项目 BEM/公共组件/弹窗/Mock 规范。当用户提到"新增模块"、"组装页面"、"页面整合"或被 module-flow / master-go-to-code 委托时主动触发。
+description: Vue 3 前端模块组装器。把 figma-to-code 产出的 dom-tree.json + openapi-to-code 产出的 define.ts/api.ts 组装为完整模块(Vue SFC + 路由 + 菜单 + Hooks + 子组件),严格遵循项目 BEM/公共组件/弹窗/Mock 规范。当用户提到"新增模块"、"组装页面"、"页面整合"或被 module-flow / figma-to-code 委托时主动触发。
 version: 2.2.0
 ---
 
@@ -8,11 +8,11 @@ version: 2.2.0
 
 ## Auto Mode(无确认模式)
 
-**触发**:用户输入含任一关键词 → `全跑 / 一气呵成 / auto / yolo / 别问 / 自动`,或被 module-flow / master-go-to-code 委托(auto 透传)。
+**触发**:用户输入含任一关键词 → `全跑 / 一气呵成 / auto / yolo / 别问 / 自动`,或被 module-flow / figma-to-code 委托(auto 透传)。
 
 **行为**:
 - 跳过 Step 2 文件清单预览(不弹"将创建 N 个,确认?")
-- Step 9 `vue-tsc` 失败不阻断(verdict=warn 也继续,落 issues)
+- Step 9 `tsc --noEmit` 失败不阻断(verdict=warn 也继续,落 issues)
 - `scan-perm-todos.mjs` 扫到占位 → 写进 stage-c-report.json 不阻断
 - `stage-c-finalize.mjs` 跑完产出 `stage-c-report.json`(stage-gate 用)
 
@@ -34,7 +34,7 @@ mode 参数(由 module-flow 传入)
 
 数据来源
   │
-  ├─ 有 define.ts + api.ts(来自 yapi-to-code 或现有) → Step 6 集成真接口
+  ├─ 有 define.ts + api.ts(来自 openapi-to-code 或现有) → Step 6 集成真接口
   ├─ 仅 dom-tree.json,无 API                       → Step 6 用静态数据填充
   ├─ dataStrategy=mock                             → 生成 mock.ts
   └─ mode=iterate/refactor + 现有 api.ts 存在      → 默认复用,字段对得上接,接不上写默认数据
@@ -47,7 +47,7 @@ mode 参数(由 module-flow 传入)
 | Step 3 建目录 | 建 `<viewsDir>/<module>/` | 跳过(用现有) | 跳过 | 跳过 |
 | Step 4 主页面 | 新建 Index.vue | 加新子组件 + 改现有 Index.vue 加 import | 精准 Edit 现有 Vue 局部 | 替换 Index.vue 内容(保留路径) |
 | Step 5 子组件 | 按需建 | 主要工作在这里 | 看需要改的是否子组件 | 重写所有子组件 |
-| Step 6 API | 用 yapi-to-code 新建 | yapi 新建(如果有新接口) | 默认复用现有,字段对不上写默认数据 | 同 iterate |
+| Step 6 API | 用 openapi-to-code 新建 | yapi 新建(如果有新接口) | 默认复用现有,字段对不上写默认数据 | 同 iterate |
 | Step 7 路由 | 新建 + 注册 3 处 | ❌ 跳过 | ❌ 跳过 | ❌ 跳过 |
 | Step 8 菜单 | +1 项 | ❌ 跳过 | ❌ 跳过 | ❌ 跳过 |
 | Step 9 验证 | 全部 | 全部 | 全部 | 全部 |
@@ -68,7 +68,7 @@ mode 参数(由 module-flow 传入)
       │     └─ 完全对不上 → 用默认数据,警告"现有 api.ts 跟新设计稿字段不匹配,需要后端同步"
 ```
 
-用户也可以主动说"用新的 yapi 接口"覆盖现有(传 apiLinks),走 yapi-to-code 重新生成。
+用户也可以主动说"用新的 yapi 接口"覆盖现有(传 apiLinks),走 openapi-to-code 重新生成。
 
 ## 工作流(9 个 Step)
 
@@ -80,7 +80,7 @@ CONF=.claude/skills/project.config.json
 test -f "$CONF" && CONF_READY=1 || CONF_READY=0
 
 # 2. 输入产物齐全
-test -f <outDir>/dom-tree.json        # outDir 默认 .claude/skills/master-go-to-code/output(可用 MASTERGO_OUT_DIR 覆盖)
+test -f <outDir>/dom-tree.json        # outDir 默认 .claude/skills/figma-to-code/output(可用 MASTERGO_OUT_DIR 覆盖)
 # 如果 dataStrategy=api 还要:
 test -f <config.structure.cacheDir>/<module>/<config.conventions.interfaceFileNaming.types>
 
@@ -91,7 +91,7 @@ for f in <config.structure.routerFiles>; do test -f "$f"; done
 test -f <config.structure.menuFile>
 
 # 4. 跑 dom-tree.json 校验
-node .claude/skills/master-go-to-code/scripts/validate-dom-tree.mjs <outDir>
+node .claude/skills/figma-to-code/scripts/validate-dom-tree.mjs <outDir>
 ```
 
 任一失败即停。
@@ -133,7 +133,7 @@ node .claude/skills/master-go-to-code/scripts/validate-dom-tree.mjs <outDir>
 
 ```bash
 mkdir -p <config.structure.viewsDir>/<module>/components
-# <config.structure.cacheDir>/<module>/ 若 yapi-to-code 已建则跳过
+# <config.structure.cacheDir>/<module>/ 若 openapi-to-code 已建则跳过
 ```
 
 ### Step 4 · 生成 Index.vue(主页面)
@@ -150,7 +150,7 @@ Vue SFC 文件（特别是含表格+筛选+弹窗的主页面）通常 200-400 �
 dom-tree.json → Vue SFC,严格按:
 - 模板结构、Script 分块、Style 嵌套:[references/code-style.md](./references/code-style.md)
 - 主页面骨架(筛选区 + 表格区两段式):[references/page-templates.md](./references/page-templates.md)
-- 公共组件清单 = `config.commonComponents`(项目封装) → 不要裸用 Element Plus
+- 公共组件清单 = `config.commonComponents`(项目封装) → 不要裸用 shadcn/ui
 - 全局 class = `config.commonComponents.buttonClasses` 等 → 看项目现有风格
 
 ### Step 5 · 生成子组件
@@ -167,7 +167,7 @@ dom-tree.json → Vue SFC,严格按:
 - 有 `define.ts + api.ts` → 直接 `import { queryXxxPage } from '<config.structure.cacheDir>/<module>/api'`
 - 响应字段访问方式 = `config.conventions.responseWrappers` 主流响应壳约定(不要凭印象用 `.data` 或 `.result`)
 - 无 API → 用 `const tableData = ref([{ /* static */ }])` + `// TODO: 对接接口`
-- `dataStrategy: mock` → 委托 yapi-to-code 的 mock.ts 模板
+- `dataStrategy: mock` → 委托 openapi-to-code 的 mock.ts 模板
 
 ### Step 7 · 注册路由(项目路由文件全部同步)
 
@@ -190,7 +190,7 @@ config.structure.routerFiles[*]              ← 每个文件按其角色加常�
 
 ```bash
 node .claude/skills/frontend-page-design/scripts/stage-c-finalize.mjs <module> <config.structure.viewsDir>
-# → 跑 vue-tsc + 扫 TODO + 落盘 stage-c-report.json (统一 verdict 格式)
+# → 跑 tsc --noEmit + 扫 TODO + 落盘 stage-c-report.json (统一 verdict 格式)
 ```
 
 引导用户测试:
@@ -203,11 +203,11 @@ node .claude/skills/frontend-page-design/scripts/stage-c-finalize.mjs <module> <
 
 ## 铁律(8 条)
 
-1. **公共组件优先**:能用项目封装(`config.commonComponents` 或 Step 1 探测得来)就不要裸用 Element Plus / 原生标签。
-2. **响应字段访问方式沿用项目主流**:看 `config.conventions.responseWrappers` 或 yapi-to-code Step 0 探测结果,不要凭印象。
+1. **公共组件优先**:能用项目封装(`config.commonComponents` 或 Step 1 探测得来)就不要裸用 shadcn/ui / 原生标签。
+2. **响应字段访问方式沿用项目主流**:看 `config.conventions.responseWrappers` 或 openapi-to-code Step 0 探测结果,不要凭印象。
 3. **项目路由文件全部同步**:`config.structure.routerFiles` 列了几处就同步几处,漏一处会 404。
 4. **权限码 / MODULE_CODE 不能凭空造**:借用相近模块或 `config.permission` 兜底,加 `TODO(perm):` 注释。
-5. **按钮 / 输入框等用项目全局 class**(`config.commonComponents.buttonClasses`),不要裸用 Element Plus 默认样式。
+5. **按钮 / 输入框等用项目全局 class**(`config.commonComponents.buttonClasses`),不要裸用 shadcn/ui 默认样式。
 6. **弹窗样式不加 scoped**:用 `<module>-dialog-wrapper`(`config.commonComponents.dialogWrapperPattern`)命名空间隔离,见 code-style.md 弹窗规范。
 7. **`<style scoped lang="scss">` 内禁用 `&` 父元素继承**:必须 class 全称(code-style.md 第 8 条)。
 8. **改代码前先出方案**:≥ 3 文件 / 含子组件 / 含弹窗的变更必须 Step 2 预览,禁止直接动手。
@@ -216,10 +216,10 @@ node .claude/skills/frontend-page-design/scripts/stage-c-finalize.mjs <module> <
 
 详见 [references/common-pitfalls.md](./references/common-pitfalls.md)。最高频:
 
-- 响应字段访问错(如响应壳是 `.data` 用了 `.result`)→ 看 `config.conventions.responseWrappers` 或 yapi-to-code Step 0 探测结果
+- 响应字段访问错(如响应壳是 `.data` 用了 `.result`)→ 看 `config.conventions.responseWrappers` 或 openapi-to-code Step 0 探测结果
 - 路由 404 → 路由入口文件漏加 import 或 default 数组
 - 菜单不显示 → 权限码占位不在用户权限范围(用项目兜底常量或加临时绕过)
-- 弹窗按钮样式不对 → 必须用项目全局按钮 class,不是 Element Plus 默认
+- 弹窗按钮样式不对 → 必须用项目全局按钮 class,不是 shadcn/ui 默认
 
 ## 上下游契约
 
@@ -234,7 +234,7 @@ node .claude/skills/frontend-page-design/scripts/stage-c-finalize.mjs <module> <
   targetPath?: string,         // 留空时本 skill 读项目路由配置推断
   styleRules?: string,         // ref:<现有页面路径> 指定参考风格
   dataStrategy?: "auto" | "mock" | "api",
-  apiModule?: string,          // 若有 yapi-to-code 产出,指向 <config.cacheDir>/<apiModule>
+  apiModule?: string,          // 若有 openapi-to-code 产出,指向 <config.cacheDir>/<apiModule>
   vueRequirements?: string,
 }
 ```

@@ -12,6 +12,8 @@ const GATE = path.join(ROOT, '_shared/lib/stage-gate.mjs');
 const REPORT_SCHEMA = path.join(ROOT, '_shared/schemas/stage-report.schema.json');
 const HOOK_SOURCE_READ = path.join(ROOT, 'hooks/enforce-source-read.mjs');
 const HOOK_ROUGH_FIRST = path.join(ROOT, 'hooks/enforce-rough-first.mjs');
+const HOOK_JIRA_COMMENT = path.join(ROOT, 'hooks/validate-jira-comment.mjs');
+const PARSE_URLS = path.join(ROOT, '_shared/lib/parse-urls.mjs');
 
 function runScript(script, args = [], { env, input } = {}) {
   return spawnSync(process.execPath, [script, ...args], {
@@ -111,7 +113,7 @@ test('enforce-rough-first blocks refined dom-tree write when phase is rough-need
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hook-rough-'));
   t.after(() => fs.rmSync(tmpDir, { recursive: true, force: true }));
 
-  const outDir = path.join(tmpDir, '.claude/skills/master-go-to-code/output');
+  const outDir = path.join(tmpDir, '.claude/skills/figma-to-code/output');
   fs.mkdirSync(outDir, { recursive: true });
   const targetFile = path.join(outDir, 'dom-tree-refined.json');
   const event = {
@@ -126,4 +128,42 @@ test('enforce-rough-first blocks refined dom-tree write when phase is rough-need
   fs.writeFileSync(path.join(outDir, '.workflow-phase'), 'preview-needed');
   const passed = runScript(HOOK_ROUGH_FIRST, [], { input: event });
   assert.equal(passed.status, 0);
+});
+
+test('parse-urls parses figma, openapi, and jira URLs and rejects invalid ones', () => {
+  const figma = runScript(PARSE_URLS, [
+    'figma',
+    'https://www.figma.com/design/abc123XYZ/MyApp?node-id=12-34',
+  ]);
+  assert.equal(figma.status, 0);
+  assert.deepEqual(JSON.parse(figma.stdout), { fileKey: 'abc123XYZ', nodeId: '12:34' });
+
+  const openapi = runScript(PARSE_URLS, ['openapi', 'https://api.example.com/v1/openapi.json']);
+  assert.equal(openapi.status, 0);
+  assert.deepEqual(JSON.parse(openapi.stdout), {
+    specUrl: 'https://api.example.com/v1/openapi.json',
+    baseUrl: 'https://api.example.com',
+  });
+
+  const jira = runScript(PARSE_URLS, ['jira', 'https://acme.atlassian.net/browse/PROJ-42']);
+  assert.equal(jira.status, 0);
+  assert.deepEqual(JSON.parse(jira.stdout), {
+    issueKey: 'PROJ-42',
+    host: 'https://acme.atlassian.net',
+  });
+
+  const bad = runScript(PARSE_URLS, ['figma', 'https://example.com/not-figma']);
+  assert.equal(bad.status, 1);
+});
+
+test('validate-jira-comment blocks empty body and allows non-matching tools', () => {
+  const blocked = runScript(HOOK_JIRA_COMMENT, [], {
+    input: { tool_name: 'mcp__jira__add_comment', tool_input: { body: '   ' } },
+  });
+  assert.equal(blocked.status, 2);
+
+  const ignored = runScript(HOOK_JIRA_COMMENT, [], {
+    input: { tool_name: 'Read', tool_input: {} },
+  });
+  assert.equal(ignored.status, 0);
 });

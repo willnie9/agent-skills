@@ -22,7 +22,7 @@ const desc = (input.description || '') + ' ' + (input.prompt || '')
 
 // 推断本次进入哪个 stage（看 task 描述里的关键词）
 const stageMap = [
-  { stage: 'B', re: /yapi-to-code|yapi.*生成|stage.?b/i, prev: 'A', prevReport: 'stage-a-report.json' },
+  { stage: 'B', re: /openapi-to-code|yapi-to-code|openapi.*生成|stage.?b/i, prev: 'A', prevReport: 'stage-a-report.json' },
   { stage: 'C', re: /frontend-page-design|组装|stage.?c/i, prev: 'A+B', prevReport: 'stage-a-report.json' },
   { stage: 'A.recall', re: /compare-tokens|token.?diff|recall/i, prev: 'C', prevReport: 'stage-c-report.json' },
   { stage: 'D', re: /playwright|smoke|stage.?d/i, prev: 'A.recall', prevReport: 'token-diff-report.json' },

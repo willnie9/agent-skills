@@ -10,13 +10,13 @@ metadata:
 
 ## 独立触发与编排
 
-本 skill 可直接读取需求和项目代码，不必先运行 MasterGo 或 `module-flow`。用户只要方案时，交付 Markdown 即结束；只有用户要求实现时才继续开发。`module-flow` 可在“设计出包 → 后端方案”或 Mock 开发前置流程中调用。
+本 skill 可直接读取需求和项目代码，不必先运行 Figma 或 `module-flow`。用户只要方案时，交付 Markdown 即结束；只有用户要求实现时才继续开发。`module-flow` 可在“设计出包 → 后端方案”或 Mock 开发前置流程中调用。
 
 ## Purpose
 
 把"一个新功能/新需求"落成可执行的后端接口方案，并约定前后端协作节奏：
 
-1. **第一步（通常已由别的 skill 完成）**：设计交付包（MasterGo 用 `mastergo-subdsl-package`），或用户直接给的需求描述。
+1. **第一步（通常已由别的 skill 完成）**：设计交付包（Figma 用 `figma-subdsl-package`），或用户直接给的需求描述。
 2. **第二步（本 skill）**：结合项目**现有模块代码**，逐需求分析**后端缺什么**，产出一份整合方案 MD，做到"一个需求一个需求地推进"。
 3. **实现节奏**：前期**前端自己写 mock** 跑通页面；后期真实后端接口进来后**批量重构**（不是打补丁）——因为自写 mock 的字段名/接口路径/结构都可能和真实后端不一致。
 
@@ -100,7 +100,7 @@ metadata:
 
 - 只做**缺口分析 + 方案 + mock-first 实现约定**；不臆造后端字段，分不清就标"待确认"。
 - 不改外部服务代码（只产出接口变更需求）；改本仓库代码时遵循项目分层与规范。
-- 与设计类 skill 解耦：`mastergo-subdsl-package` 保持 design-only，本 skill 承接其产物做后端侧分析，但也可脱离 MasterGo 独立使用（任何新需求都适用）。
+- 与设计类 skill 解耦：`figma-subdsl-package` 保持 design-only，本 skill 承接其产物做后端侧分析，但也可脱离 Figma 独立使用（任何新需求都适用）。
 
 ## Changelog
 

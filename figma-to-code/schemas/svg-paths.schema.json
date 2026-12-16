@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://internal/skills/master-go-to-code/svg-paths.schema.json",
+  "$id": "https://agent-skills.dev/schemas/master-go-to-code/svg-paths.schema.json",
   "title": "svg-paths.json",
   "description": "Master-Go-to-Code Step 1 提取的 SVG path 数据。key 是 DSL 节点 ID,value 是该节点的所有 path。",
   "type": "object",

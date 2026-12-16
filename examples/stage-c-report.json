@@ -6,29 +6,31 @@
   "verdict": "pass",
   "summary": {
     "mode": "new",
-    "vueFilesGenerated": 3,
+    "framework": "react",
+    "uiLib": "shadcn-ui",
+    "tsxFilesGenerated": 3,
     "routesRegistered": 2,
     "menuItemsAdded": 1,
-    "vueTscPassed": true,
+    "tscPassed": true,
     "todoPermCount": 4,
-    "componentsUsed": ["el-table", "el-pagination", "el-form", "el-dialog", "el-button"]
+    "componentsUsed": ["DataTable", "Pagination", "Form", "Dialog", "Button"]
   },
   "issues": [
     {
       "type": "permission",
-      "location": "src/views/<module>/Index.vue",
-      "todo": "4 个 TODO(perm) 占位符待后端分配权限码后替换"
+      "location": "src/pages/<module>/Index.tsx",
+      "todo": "Replace 4 TODO(perm) placeholders once backend assigns final permission codes"
     }
   ],
   "artifacts": {
     "new": [
-      "src/views/<module>/Index.vue",
-      "src/views/<module>/components/DetailDialog.vue",
-      "src/views/<module>/components/SearchForm.vue"
+      "src/pages/<module>/Index.tsx",
+      "src/pages/<module>/components/DetailDialog.tsx",
+      "src/pages/<module>/components/SearchForm.tsx"
     ],
     "modified": [
-      "src/router/modules/<module>.ts",
-      "src/hooks/useMenu.ts"
+      "src/router/<module>.tsx",
+      "src/components/layout/SidebarNav.tsx"
     ]
   }
 }

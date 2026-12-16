@@ -1,6 +1,6 @@
 ---
 name: module-flow
-description: 按任务目标编排设计出包、后端缺口分析与模块开发。用户要求多个阶段串联、完整开发、新模块、增量、迭代、重构或提供 PROJECT-TASK 时使用。明确只要设计交付包或后端方案时直接调用对应独立 skill；MasterGo 链接本身不代表授权开发。支持 auto 模式。
+description: 按任务目标编排设计出包、后端缺口分析与模块开发。用户要求多个阶段串联、完整开发、新模块、增量、迭代、重构或提供 PROJECT-TASK 时使用。明确只要设计交付包或后端方案时直接调用对应独立 skill；Figma 链接本身不代表授权开发。支持 auto 模式。
 version: 2.3.0
 ---
 
@@ -18,12 +18,12 @@ version: 2.3.0
 
 | 场景编号 | 固定暗号 / 触发条件 | 涉及 Skill 组合 | 必触发的人机交互（缺参追问 + 范围确认） |
 |---|---|---|---|
-| **场景 1**<br>*(全新模块·有接口)* | 暗号：`场景1` / `#1` / `新模块`<br>或：给了 MasterGo + YApi | `module-flow` → `master-go-to-code` + `yapi-to-code` → `frontend-page-design` → `playwright-skill` | 1. 缺 MasterGo → 追问设计稿链接<br>2. 缺 YApi → 追问“补 YApi 还是改走场景 2 Mock？”<br>3. 参数齐后必问：**① 是否组装 Vue 页面？② 是否做浏览器验证？** |
-| **场景 2**<br>*(全新模块·先 Mock)* | 暗号：`场景2` / `#2` / `Mock开发`<br>或：给了 MasterGo（无 YApi） | `module-flow` → *(可选)* `mastergo-subdsl-package` + `backend-gap-mock-plan` → `master-go-to-code` → `frontend-page-design` → `playwright-skill` | 1. 缺 MasterGo → 追问设计稿链接<br>2. 必问：**① 是否先出设计包/后端缺口方案？② 数据走 Mock 还是静态？③ 是否组装 Vue 及浏览器验证？** |
-| **场景 3**<br>*(只出前置文档)* | 暗号：`场景3` / `#3` / `只出文档`<br>或：说“整理设计稿/后端缺口” | `mastergo-subdsl-package` / `backend-gap-mock-plan`（可单跑或串联） | 1. 必问：**① 只出设计包 / 只出后端方案 / 两个都出？② 若出设计包，截图目录在哪、细查深度几级？**（出完即停，不写代码） |
-| **场景 4**<br>*(老模块迭代改造)* | 暗号：`场景4` / `#4` / `增量` / `迭代` / `重构`<br>或：指定现有模块改造 | `module-flow` → `playwright-skill`(定位) → `master-go-to-code` + *(可选)* `yapi-to-code` → `frontend-page-design` → `playwright-skill` | 1. 缺模块名 → 追问目标模块<br>2. 必问：**① 改造方式（增量加组件 / 局部迭代 / 整体重构）？② 是否有新接口？③ 改完是否跑浏览器回归？** |
-| **场景 5**<br>*(纯接口/换 Mock)* | 暗号：`场景5` / `#5` / `只转接口` / `换真接口`<br>或：只给了 YApi 链接 | `yapi-to-code` + *(可选)* `backend-gap-mock-plan` + `playwright-skill` | 1. 缺 YApi → 追问 YApi 链接/项目 ID<br>2. 必问：**① 仅生成 `define.ts/api.ts`，还是对照后端方案批量替换现有 Mock？② 是否浏览器联调验真？** |
-| **场景 6**<br>*(修 Bug 闭环)* | 暗号：`场景6` / `#6` / `修bug`<br>或：给了云效单号 / 报错现象 | `yunxiao-bug-fix`*(可选)* + `playwright-skill` | 1. 缺单号或问题描述 → 追问<br>2. 必问：**① 是否有云效单号（走云效拉单+回帖）还是纯本地修？② 修完是否开浏览器验真？** |
+| **场景 1**<br>*(全新模块·有接口)* | 暗号：`场景1` / `#1` / `新模块`<br>或：给了 Figma + OpenAPI | `module-flow` → `figma-to-code` + `openapi-to-code` → `frontend-page-design` → `playwright-skill` | 1. 缺 Figma → 追问设计稿链接<br>2. 缺 OpenAPI → 追问“补 OpenAPI 还是改走场景 2 Mock？”<br>3. 参数齐后必问：**① 是否组装 Vue 页面？② 是否做浏览器验证？** |
+| **场景 2**<br>*(全新模块·先 Mock)* | 暗号：`场景2` / `#2` / `Mock开发`<br>或：给了 Figma（无 OpenAPI） | `module-flow` → *(可选)* `figma-subdsl-package` + `backend-gap-mock-plan` → `figma-to-code` → `frontend-page-design` → `playwright-skill` | 1. 缺 Figma → 追问设计稿链接<br>2. 必问：**① 是否先出设计包/后端缺口方案？② 数据走 Mock 还是静态？③ 是否组装 Vue 及浏览器验证？** |
+| **场景 3**<br>*(只出前置文档)* | 暗号：`场景3` / `#3` / `只出文档`<br>或：说“整理设计稿/后端缺口” | `figma-subdsl-package` / `backend-gap-mock-plan`（可单跑或串联） | 1. 必问：**① 只出设计包 / 只出后端方案 / 两个都出？② 若出设计包，截图目录在哪、细查深度几级？**（出完即停，不写代码） |
+| **场景 4**<br>*(老模块迭代改造)* | 暗号：`场景4` / `#4` / `增量` / `迭代` / `重构`<br>或：指定现有模块改造 | `module-flow` → `playwright-skill`(定位) → `figma-to-code` + *(可选)* `openapi-to-code` → `frontend-page-design` → `playwright-skill` | 1. 缺模块名 → 追问目标模块<br>2. 必问：**① 改造方式（增量加组件 / 局部迭代 / 整体重构）？② 是否有新接口？③ 改完是否跑浏览器回归？** |
+| **场景 5**<br>*(纯接口/换 Mock)* | 暗号：`场景5` / `#5` / `只转接口` / `换真接口`<br>或：只给了 OpenAPI 链接 | `openapi-to-code` + *(可选)* `backend-gap-mock-plan` + `playwright-skill` | 1. 缺 OpenAPI → 追问 OpenAPI 链接/项目 ID<br>2. 必问：**① 仅生成 `define.ts/api.ts`，还是对照后端方案批量替换现有 Mock？② 是否浏览器联调验真？** |
+| **场景 6**<br>*(修 Bug 闭环)* | 暗号：`场景6` / `#6` / `修bug`<br>或：给了Jira单号 / 报错现象 | `jira-bug-fix`*(可选)* + `playwright-skill` | 1. 缺单号或问题描述 → 追问<br>2. 必问：**① 是否有Jira单号（走Jira拉单+回帖）还是纯本地修？② 修完是否开浏览器验真？** |
 | **场景 7**<br>*(独立测试/E2E)* | 暗号：`场景7` / `#7` / `测一下` / `E2E`<br>或：只要求点检页面/回归 | `playwright-skill` / `auto-ui-explorer` | 1. 必问：**① 只用 `playwright-skill` 临时点检页面，还是用 `auto-ui-explorer` 跑模块全量/增量 E2E 回归？② 目标路由或模块名？** |
 
 > 串联规则、输入字段、已有产物复用和 Stage A 衔接见 [references/intent-routing.md](references/intent-routing.md)。明确点名独立 skill 时直接单跑；`auto` 暗号仅跳过中间阶段确认，**不跳过“意图不明/缺关键输入”的必问检查**。
@@ -49,7 +49,7 @@ version: 2.3.0
 
 文档目标直接跳过现有 Step 1–3 和开发场景问题：
 
-- `design-package`：委托 `mastergo-subdsl-package`，核对交付物后结束。
+- `design-package`：委托 `figma-subdsl-package`，核对交付物后结束。
 - `backend-plan`：委托 `backend-gap-mock-plan`，核对方案后结束。
 - `design-and-backend-plan`：按序委托两者，核对方案后结束。
 - 只有 `develop` 才继续原有场景、模块字段、开发计划与阶段门禁。
@@ -85,18 +85,18 @@ rm -f .claude/state/auto-mode.flag
 | `module` | 从 DSL 根节点 name 推 camelCase |
 | `pagePath` | grep `<config.menuFile>` 找最近同类父级,组成"父级 / 当前" |
 | `imgDir` | `<config.imgDirBase>/<pagePath 父级 kebab>/<module>` |
-| YApi 接口选择 | 给了 `yapiProjectId` → `yapi_search_apis` 模糊搜 → 取分数 ≥ 7 的全要;给了 `apiLinks` → 直接用 |
+| OpenAPI 接口选择 | 给了 `yapiProjectId` → `yapi_search_apis` 模糊搜 → 取分数 ≥ 7 的全要;给了 `apiLinks` → 直接用 |
 | 数据策略(场景 2) | 默认 A(全 mock) |
 | Step 2-4 检查点 | 全部跳过,推断完直接进 Stage A |
 | Stage D smoke 失败 | 不阻断(本来就是) |
 | `compare-tokens` DSL diff | 跑 + 报告,**不阻断** |
-| `vue-tsc` 报错 | 报告 + 落「待人工修复清单」,**不阻断** |
+| `tsc --noEmit` 报错 | 报告 + 落「待人工修复清单」,**不阻断** |
 
 ### 必停点(auto 模式也得停)
 
 1. **MCP 不可用** → 环境问题,直接告知用户停
 2. **Git 工作区不干净** → 提示用户先 commit/stash,可加 `--dirty-ok` 显式跳过
-3. **场景 1 但 YApi 完全没给** → 接口必须有,问用户:补 YApi / 改走场景 2 mock / 取消
+3. **场景 1 但 OpenAPI 完全没给** → 接口必须有,问用户:补 OpenAPI / 改走场景 2 mock / 取消
 4. **精修后 `validate-dom-tree.mjs` 退出码非 0** → 数据源错,后面全错,停
 
 ### 输入示例
@@ -121,7 +121,7 @@ mode: auto
 
 不论成功失败都给一份汇报:
 - ✅ 已跑完的 Stage + 产物清单
-- ⚠️ 未阻断但有警告的项(vue-tsc / DSL diff / Stage D failure)
+- ⚠️ 未阻断但有警告的项(tsc --noEmit / DSL diff / Stage D failure)
 - 📝 待人工处理清单(TODO(perm) / TODO(icon) / mock 开关 等)
 - 📋 git add/commit 建议(不自动 commit)
 
@@ -129,21 +129,21 @@ mode: auto
 
 ### Step 0 · Reconnaissance(自检)
 
-先完成目标分流。独立出包只检查 MasterGo MCP 和实际输入；独立后端分析只检查需求与项目代码。不要为文档任务要求 YApi、浏览器、开发服务器或完整开发配置。开发任务只检查计划中需要的 skill / MCP。
+先完成目标分流。独立出包只检查 Figma MCP 和实际输入；独立后端分析只检查需求与项目代码。不要为文档任务要求 OpenAPI、浏览器、开发服务器或完整开发配置。开发任务只检查计划中需要的 skill / MCP。
 
 ```bash
 # 1. 项目配置就位
 test -f .claude/skills/project.config.json
 # 2. 下游 skill 齐全
-test -f .claude/skills/master-go-to-code/SKILL.md
-test -f .claude/skills/yapi-to-code/SKILL.md
+test -f .claude/skills/figma-to-code/SKILL.md
+test -f .claude/skills/openapi-to-code/SKILL.md
 test -f .claude/skills/frontend-page-design/SKILL.md
 test -f .claude/skills/playwright-skill/SKILL.md
 # 3. 按 stages 验证对应 MCP 可用
 #    stages 含 A → mastergo MCP
 #    stages 含 B → yapi MCP
 # 4. 选择对应前置步骤时，再检查出包 / 后端分析 skill
-#    prepareDesignPackage=true → mastergo-subdsl-package/SKILL.md
+#    prepareDesignPackage=true → figma-subdsl-package/SKILL.md
 #    analyzeBackendGaps=true → backend-gap-mock-plan/SKILL.md
 # 5. Git 状态干净(强烈建议先开新分支)
 git status --short
@@ -160,11 +160,11 @@ git status --short
 
 要做哪种? (回数字 1-5)
 
-  1) 🆕 完整新模块(含接口)        — 接下来要给 YApi
+  1) 🆕 完整新模块(含接口)        — 接下来要给 OpenAPI
   2) 📄 完整新模块(无接口)        — 数据走 mock 或静态
-  3) ➕ 增量(现有模块加东西)       — 接下来要给"模块名"(+ 可选 YApi)
-  4) 🔧 迭代(改现有模块一部分)     — 接下来要给"模块名"(+ 可选 YApi)
-  5) ♻️ 重构(重写现有模块)         — 接下来要给"模块名" + YApi
+  3) ➕ 增量(现有模块加东西)       — 接下来要给"模块名"(+ 可选 OpenAPI)
+  4) 🔧 迭代(改现有模块一部分)     — 接下来要给"模块名"(+ 可选 OpenAPI)
+  5) ♻️ 重构(重写现有模块)         — 接下来要给"模块名" + OpenAPI
 ```
 
 只补缺失的信息，用户已明确的场景不重复询问。
@@ -173,11 +173,11 @@ git status --short
 
 | 场景 | 第二问 |
 |---|---|
-| 1 | "YApi 怎么给? ① 贴 URL ② 给项目 ID + 模块语义我自己搜" |
+| 1 | "OpenAPI 怎么给? ① 贴 URL ② 给项目 ID + 模块语义我自己搜" |
 | 2 | "数据策略:A) 全 mock / D) 静态写死? (默认 A)" |
-| 3 | "现有模块名是? (如有新接口也贴 YApi,可选)" |
-| 4 | "现有模块名是? (如接口字段变了贴 YApi,可选,默认复用现有 api.ts)" |
-| 5 | "现有模块名是? + YApi 地址(必传)" |
+| 3 | "现有模块名是? (如有新接口也贴 OpenAPI,可选)" |
+| 4 | "现有模块名是? (如接口字段变了贴 OpenAPI,可选,默认复用现有 api.ts)" |
+| 5 | "现有模块名是? + OpenAPI 地址(必传)" |
 
 #### 1.3 第三问:是否 Auto
 
@@ -268,10 +268,10 @@ grep -rn "$path" <config.structure.routerDir>/
 数据策略:A/B/C/D 或 inherit
 执行阶段:A → B → C → D(默认)
 
-Stage A — master-go-to-code(设计稿 → dom-tree.json)
-Stage B — yapi-to-code(接口 → define.ts + api.ts)
+Stage A — figma-to-code(设计稿 → dom-tree.json)
+Stage B — openapi-to-code(接口 → define.ts + api.ts)
 Stage C — frontend-page-design(组装 Vue 模块 + 路由 + 菜单)
-Stage A.recall — master-go-to-code Step 5(DSL diff,必产 token-diff-report.json)
+Stage A.recall — figma-to-code Step 5(DSL diff,必产 token-diff-report.json)
 Stage D — playwright-skill(MCP 浏览器 smoke 验证,前置自检 token-diff-report.json)
 
 预计文件:N 新建 + M 修改
@@ -289,11 +289,11 @@ Stage D — playwright-skill(MCP 浏览器 smoke 验证,前置自检 token-diff-
 所有 stage report 落盘到 `.claude/results/<module>/<stage>.json`(不污染源码目录)。
 
 ```
-Stage A 委托 master-go-to-code
+Stage A 委托 figma-to-code
   → 末尾产 .claude/results/<module>/stage-a-report.json
   → 产 <outDir>/dom-tree.json + svg-paths.json + <imgDir>/*
 
-Stage B 委托 yapi-to-code (可与 A 并行)
+Stage B 委托 openapi-to-code (可与 A 并行)
   → 跑 validate-define.mjs --module=<module>
   → 产 .claude/results/<module>/yapi-report.json
   → 产 <config.cacheDir>/<module>/{define,api[,mock]}.ts
@@ -322,7 +322,7 @@ Stage C 委托 frontend-page-design
     --require-artifacts=<config.viewsDir>/<module>/Index.vue
   失败 → 报"Stage C 漏跑",停
 
-★ Stage A.recall 回到 master-go-to-code Step 5
+★ Stage A.recall 回到 figma-to-code Step 5
   → 跑 compare-tokens.mjs --module=<module>
   → 产 .claude/results/<module>/token-diff-report.json
   → 关键漏写自动尝试修;修不动写入 issues
@@ -392,8 +392,8 @@ git commit -m "feat(<module>): ..."
 详见 [references/common-pitfalls.md](./references/common-pitfalls.md)。最高频:
 
 - Stage A 卡精修 → 画板太大,启用 mastergo-rules.md 的"分区块请求"
-- Stage B 没生成 enum → YApi 描述里没 `0-x,1-y` 关键词,需要让后端补
-- Stage C `vue-tsc` 报错 → 多半是响应壳字段访问写错(看 yapi-to-code Step 0 探测结果)
+- Stage B 没生成 enum → OpenAPI 描述里没 `0-x,1-y` 关键词,需要让后端补
+- Stage C `tsc --noEmit` 报错 → 多半是响应壳字段访问写错(看 openapi-to-code Step 0 探测结果)
 - Stage D flow 失败 → 检查 dev server 是否启动 / mock 开关是否设
 
 ## 上下游契约
@@ -415,14 +415,14 @@ git commit -m "feat(<module>): ..."
 ## Changelog
 
 ### v2.3.0 (2026-11-20)
-- 新增独立设计出包、后端方案和二者串联的目标分流，不再因 MasterGo 链接强制进入开发。
-- 按需委托 `mastergo-subdsl-package` / `backend-gap-mock-plan`，支持现有设计包和方案复用。
+- 新增独立设计出包、后端方案和二者串联的目标分流，不再因 Figma 链接强制进入开发。
+- 按需委托 `figma-subdsl-package` / `backend-gap-mock-plan`，支持现有设计包和方案复用。
 - 明确设计交付包与 Stage A 代码生成产物的边界，保留原有阶段门禁。
 
 ### v2.2.0 (2026-05-15)
 - 新增 **Auto Mode**:关键词 `auto / yolo / 全跑 / 别问` 触发无确认模式
 - auto 模式自动决策 module/pagePath/imgDir + 模糊搜接口,跳过所有检查点
-- 保留 4 个必停点(MCP/Git/YApi 缺/精修错)
+- 保留 4 个必停点(MCP/Git/OpenAPI 缺/精修错)
 
 ### v2.1.0 (2026-05-15)
 - 全面去硬编码,产物路径改读 `.claude/skills/project.config.json`

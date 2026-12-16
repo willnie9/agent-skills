@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://internal/skills/_shared/common-response.schema.json",
+  "$id": "https://agent-skills.dev/schemas/_shared/common-response.schema.json",
   "title": "项目共用响应壳",
   "description": "src/cache/base/define.ts 中的 CommonResponse / CommonDataResponse / PaginationDataList。所有接口响应必须符合二者之一。",
   "oneOf": [

@@ -20,14 +20,14 @@
 | 英文名 | 拆解 | 中文含义 | 触发关键词 |
 |---|---|---|---|
 | `module-flow` | module(模块) + flow(流程) | **目标分流与模块编排器** | PROJECT-TASK / 多阶段串联 / 完整开发 |
-| `mastergo-subdsl-package` | MasterGo + sub DSL + package | **设计交付包** | "整理设计稿" / "子 DSL" / "递归细查" |
+| `figma-subdsl-package` | Figma + sub DSL + package | **设计交付包** | "整理设计稿" / "子 DSL" / "递归细查" |
 | `backend-gap-mock-plan` | backend + gap + mock + plan | **后端缺口与 Mock 接入方案** | "后端缺什么" / "接口方案" |
-| `master-go-to-code` | MasterGo(设计稿工具) → code | **MasterGo 设计稿转代码** | "设计稿转代码" / "还原 UI" |
-| `yapi-to-code` | YApi(接口管理工具) → code | **YApi 接口转代码** | YApi URL / "接口对接" |
+| `figma-to-code` | Figma(设计稿工具) → code | **Figma 设计稿转代码** | "设计稿转代码" / "还原 UI" |
+| `openapi-to-code` | OpenAPI(接口管理工具) → code | **OpenAPI 接口转代码** | OpenAPI URL / "接口对接" |
 | `frontend-page-design` | frontend + page + design | **前端页面组装器** | "新增模块" / "组装页面" |
 | `auto-ui-explorer` | auto(自动) + UI + explorer(探索者) | **全模块 E2E 测试编排** | "跑一遍测试" / "全量回归" / "E2E" |
 | `playwright-skill` | Playwright(MCP 浏览器适配层) | **MCP 浏览器操作配置中心** | "看看 xxx 页面" / "打开 xxx 截个图" |
-| `yunxiao-bug-fix` | 云效 + bug fix | **云效 Bug 修复 SOP** | 云效链接 / "修 bug" |
+| `jira-bug-fix` | Jira + bug fix | **Jira Bug 修复 SOP** | Jira链接 / "修 bug" |
 
 ## _shared/ — 跨 skill 共享层
 
@@ -35,7 +35,7 @@
 
 | 英文文件名 | 拆解 | 中文含义 |
 |---|---|---|
-| `parse-urls.mjs` | parse + URLs | 解析 URL(mastergo / yapi / 云效) |
+| `parse-urls.mjs` | parse + URLs | 解析 URL(mastergo / yapi / Jira) |
 | `preflight.mjs` | preflight(起飞前检查) | 通用环境自检(MCP/文件/env) |
 | `stage-validator.mjs` | stage(阶段) + validator | 通用 JSON Schema 校验器 |
 | `stage-gate.mjs` | stage + gate(门禁) | 通用 Stage 切换门禁(读 report 看 verdict) |
@@ -64,7 +64,7 @@
 | `schemas/task-input.schema.json` | PROJECT-TASK 任务指令 schema |
 | `scripts/check-resume-state.mjs` | 检测产物决定恢复点(continue 模式用) |
 
-## master-go-to-code/
+## figma-to-code/
 
 | 英文名 | 中文含义 |
 |---|---|
@@ -77,7 +77,7 @@
 | `references/common-pitfalls.md` | 踩坑清单 |
 | `schemas/dom-tree-v1.schema.json` | dom-tree.json 结构约束 |
 | `schemas/svg-paths.schema.json` | svg-paths.json 结构约束 |
-| `scripts/fetch-and-parse.mjs` | 从 MasterGo 拉 DSL + 下载图片 + SVG→PNG |
+| `scripts/fetch-and-parse.mjs` | 从 Figma 拉 DSL + 下载图片 + SVG→PNG |
 | `scripts/render.mjs` | 渲染 preview.html(故障诊断工具) |
 | `scripts/validate-dom-tree.mjs` | 校验 dom-tree.json 结构 |
 | `scripts/extract-image-names.mjs` | 提取图片清单 + 校验 @/assets 规范 |
@@ -86,7 +86,7 @@
 | `scripts/refine-dom-tree.py` | 备用机械提取(AI 精修失败回退) |
 | `scripts/seed-test-data.mjs` | 接口批量造测试数据(独立工具) |
 
-## yapi-to-code/
+## openapi-to-code/
 
 | 英文名 | 中文含义 |
 |---|---|
@@ -108,7 +108,7 @@
 | `references/issues-template.md` | 争议点报告模板 |
 | `references/common-pitfalls.md` | 踩坑清单 |
 | `scripts/scan-perm-todos.mjs` | 扫描 TODO(perm) 占位 |
-| `scripts/stage-c-finalize.mjs` | Stage C 收尾(跑 vue-tsc + 扫 TODO + 产报告) |
+| `scripts/stage-c-finalize.mjs` | Stage C 收尾(跑 tsc --noEmit + 扫 TODO + 产报告) |
 
 ## auto-ui-explorer/
 
@@ -135,12 +135,12 @@
 | `config/credentials.local.json` | 凭证 `{username, password}`(0600,gitignore) |
 | `runtime/screenshots/` | MCP 截图落盘目录(gitignore) |
 
-## yunxiao-bug-fix/
+## jira-bug-fix/
 
 | 英文名 | 中文含义 |
 |---|---|
-| `SKILL.md` | 云效 Bug 9 步 SOP(URL 识别单/多 bug + auto 4 Phase 批处理) |
-| `config/yunxiao-comment.md` | 回写云效的评论模板(用户可自定义) |
+| `SKILL.md` | Jira Bug 9 步 SOP(URL 识别单/多 bug + auto 4 Phase 批处理) |
+| `config/yunxiao-comment.md` | 回写Jira的评论模板(用户可自定义) |
 
 ## 关键英文术语
 
@@ -164,10 +164,10 @@
 | **schema** | JSON Schema,机器可读的数据结构约束 |
 | **incremental / iterate / refactor** | 增量 / 迭代 / 重构(场景 3/4/5 对应的 mode) |
 | **MCP** | Model Context Protocol(给 Claude 提供能力的协议) |
-| **outDir** | mastergo 产物输出目录(默认 `.claude/skills/master-go-to-code/output`,可被环境变量 `MASTERGO_OUT_DIR` 覆盖) |
+| **outDir** | mastergo 产物输出目录(默认 `.claude/skills/figma-to-code/output`,可被环境变量 `MASTERGO_OUT_DIR` 覆盖) |
 | **imgDir** | 图片资源目录(默认 `src/assets/images/<module>`) |
 | **svgRef** | dom-tree 节点引用 svg-paths.json 的 key(DSL 节点 ID) |
-| **DSL** | Domain Specific Language(MasterGo 设计稿数据格式) |
+| **DSL** | Domain Specific Language(Figma 设计稿数据格式) |
 | **SVG path data** | SVG 路径数据(`<path d="M0 0...">` 的 d 属性) |
-| **SOP** | Standard Operating Procedure(标准操作流程,云效 bug 修复用) |
+| **SOP** | Standard Operating Procedure(标准操作流程,Jira bug 修复用) |
 | **upstream / downstream** | 上游(被调) / 下游(委托执行) |

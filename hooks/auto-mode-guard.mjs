@@ -12,9 +12,9 @@
 import { readStdinJson, autoModeOn, block, pass } from './_lib.mjs'
 
 const WHITELIST_PATTERNS = [
-  /MCP.*(不可用|不存在|缺失|未配置)/i,
+  /MCP.*(不可用|不存在|缺失|未配置|unavailable|missing)/i,
   /git.*(不干净|未提交|dirty)/i,
-  /YApi.*(完全没给|缺失|未提供)/i,
+  /(OpenAPI|YApi|Figma).*(完全没给|缺失|未提供|missing)/i,
   /(模块名|module).*?(拼写|不存在|找不到)/i,
   /(schema|精修|validate).*?(fail|失败|错误)/i,
   /(dev server|开发服务器|3000).*?(未启动|没起|connection)/i,

@@ -32,7 +32,7 @@ auditDepth: 3
 ---PROJECT-TASK---
 pagePath: <父级菜单> / <目标菜单>
 module: <myModule>
-uiLink: https://mastergo.com/file/186833490539904?layer_id=138:046264
+uiLink: https://www.figma.com/design/<fileKey>?layer_id=138:046264
 screenshot: （选填，拖入截图分析模块结构）
 apiLink: |（选填，多个接口用换行分隔）
   https://<your-yapi-host>/project/28/interface/api/66
@@ -179,7 +179,7 @@ apiLink: |
 
 输入：
 ```
-用 mastergo 链接 https://mastergo.com/file/186833490539904?layer_id=138:046264
+用 mastergo 链接 https://www.figma.com/design/<fileKey>?layer_id=138:046264
 做 <myModule> 模块（<父级菜单>/<目标菜单>），对接 yapi 链接
 https://<your-yapi-host>/project/28/interface/api/66，复用<existingPage>风格，
 完成后跑 e2e 验证
@@ -189,7 +189,7 @@ https://<your-yapi-host>/project/28/interface/api/66，复用<existingPage>风�
 ```yaml
 pagePath: <父级菜单> / <目标菜单>V2
 module: <myModule>
-uiLink: https://mastergo.com/file/186833490539904?layer_id=138:046264
+uiLink: https://www.figma.com/design/<fileKey>?layer_id=138:046264
 apiLink: https://<your-yapi-host>/project/28/interface/api/66
 styleRules: ref:<existingPage>
 stages: A,B,C,D
@@ -206,7 +206,7 @@ verifyFlow: customer-list-v2-smoke
 ---PROJECT-TASK---
 pagePath: <父级菜单> / <目标菜单>
 module: <myModule>
-uiLink: https://mastergo.com/file/186833490539904?layer_id=200:001234
+uiLink: https://www.figma.com/design/<fileKey>?layer_id=200:001234
 apiLink: |
   https://<your-yapi-host>/project/28/interface/api/120
   https://<your-yapi-host>/project/28/interface/api/121
@@ -226,7 +226,7 @@ notes: 这个模块复用<existingPage>的表格风格，但筛选条件多了"�
 ---PROJECT-TASK---
 pagePath: 首页 / 工作台
 module: workbench
-uiLink: https://mastergo.com/file/186833490539904?layer_id=138:046264
+uiLink: https://www.figma.com/design/<fileKey>?layer_id=138:046264
 styleScope: full-page
 dataStrategy: mock
 stages: A,C

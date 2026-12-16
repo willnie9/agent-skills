@@ -1,11 +1,11 @@
 {
   "stage": "A",
-  "skill": "master-go-to-code",
+  "skill": "figma-to-code",
   "module": "clientList",
   "timestamp": "2026-05-20T10:32:15.421Z",
   "verdict": "pass",
   "summary": {
-    "designFile": "https://mastergo.com/file/xxxxxx?page_id=0:1",
+    "designFile": "https://www.figma.com/design/<fileKey>/App?node-id=1-23",
     "totalNodes": 147,
     "domTreeDepth": 8,
     "imagesExtracted": 12,
@@ -16,12 +16,10 @@
   "issues": [],
   "artifacts": {
     "new": [
-      ".claude/skills/master-go-to-code/output/clientList/dom-tree.json",
-      ".claude/skills/master-go-to-code/output/clientList/svg-paths.json",
+      ".claude/skills/figma-to-code/output/clientList/dom-tree.json",
+      ".claude/skills/figma-to-code/output/clientList/svg-paths.json",
       "src/assets/images/clientList/icon-search.png",
-      "src/assets/images/clientList/icon-filter.png",
-      "src/assets/images/clientList/icon-export.png",
-      "src/assets/images/clientList/icon-batch-delete.png"
+      "src/assets/images/clientList/icon-filter.png"
     ],
     "modified": []
   }

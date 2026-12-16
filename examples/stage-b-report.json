@@ -1,22 +1,19 @@
 {
   "stage": "B",
-  "skill": "yapi-to-code",
+  "skill": "openapi-to-code",
   "module": "clientList",
-  "timestamp": "2026-05-20T10:35:42.108Z",
+  "timestamp": "2026-05-20T10:35:04.112Z",
   "verdict": "pass",
   "summary": {
-    "yapiProjectId": 28,
-    "apisMatched": 4,
-    "apisGenerated": 4,
-    "interfacesGenerated": 7,
-    "enumsGenerated": 3,
-    "hasAny": false,
-    "validationErrors": 0
+    "specSource": "https://api.example.com/openapi.json",
+    "endpoints": 5,
+    "typesGenerated": 8,
+    "mockEnabled": true
   },
   "issues": [],
   "artifacts": {
     "new": [
-      "src/api/clientList/define.ts",
+      "src/api/clientList/types.ts",
       "src/api/clientList/api.ts",
       "src/api/clientList/mock.ts"
     ],

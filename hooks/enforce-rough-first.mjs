@@ -18,8 +18,8 @@ const input = evt.tool_input || evt.toolInput || {}
 const filePath = input.file_path || input.filePath || ''
 
 const looksLikeRefine = /dom-tree|精修|refined/i.test(filePath)
-const inMastergoOutput = /master-go-to-code\/output|\/output\/dom-tree/i.test(filePath)
-if (!looksLikeRefine || !inMastergoOutput) pass()
+const inDesignOutput = /(?:figma-to-code|master-go-to-code)\/output|\/output\/dom-tree/i.test(filePath)
+if (!looksLikeRefine || !inDesignOutput) pass()
 
 const outDir = filePath.split('/output/')[0] + '/output'
 const phaseFile = path.join(outDir, '.workflow-phase')
