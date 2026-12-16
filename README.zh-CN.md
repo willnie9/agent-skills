@@ -40,17 +40,19 @@ npm test
 
 ## Skill 清单
 
-| Skill | 所属主线 | 职责说明 |
-| --- | --- | --- |
-| `module-flow` | 功能开发流 | 编排 Stage A → B → C → A.recall → D |
-| `figma-to-code` | 设计输入（Stage A） | 通过 Figma MCP / REST API 提取节点树、Token 与图片资源 |
-| `openapi-to-code` | 接口输入（Stage B） | 从 OpenAPI 3.x 生成 TS 类型、API 请求函数与 Mock |
-| `frontend-page-design` | 页面开发（Stage C） | 生成 React + Tailwind CSS + shadcn/ui 页面与路由 |
-| `figma-subdsl-package` | 前置交付包 | 打包 Figma 子节点与截图供下游消费 |
-| `backend-gap-mock-plan` | 前置接口分析 | 分析后端接口缺口并输出 mock-first 方案 |
-| `jira-bug-fix` | 缺陷修复（主线 B） | 拉取 Jira 工单、源码定位、最小化修复与评论回填 |
-| `playwright-skill` | 浏览器底座 | 通用 MCP 浏览器操作、截图与冒烟验证 |
-| `auto-ui-explorer` | E2E 验收（Stage D） | 全模块 UI 探索与增量回归验证 |
+> **适配器状态说明**：核心 Harness 底座（`_shared/`、`hooks/`、`module-flow`、`examples/`、`tests/`、`demo/`）已通过 `npm test` 与 `npm run demo` 验证。`figma-to-code` 与 `openapi-to-code` 下的 `scripts/` 目前为从 [`stack/vue3-mastergo-yunxiao`](https://github.com/willnie9/agent-skills/tree/stack/vue3-mastergo-yunxiao) 迁移过来的**参考模板（WIP / Reference）**，实际接入项目时需按你的 Figma / OpenAPI MCP 或 REST 接口替换数据解析脚本。
+
+| Skill | 所属主线 | 状态 | 职责说明 |
+| --- | --- | --- | --- |
+| `module-flow` | 功能开发流 | Ready | 编排 Stage A → B → C → A.recall → D |
+| `figma-to-code` | 设计输入（Stage A） | WIP / Reference | 通过 Figma MCP / REST API 提取节点树、Token 与图片资源 |
+| `openapi-to-code` | 接口输入（Stage B） | WIP / Reference | 从 OpenAPI 3.x 生成 TS 类型、API 请求函数与 Mock |
+| `frontend-page-design` | 页面开发（Stage C） | Reference | 生成 React + Tailwind CSS + shadcn/ui 页面与路由 |
+| `figma-subdsl-package` | 前置交付包 | WIP / Reference | 打包 Figma 子节点与截图供下游消费 |
+| `backend-gap-mock-plan` | 前置接口分析 | Ready | 分析后端接口缺口并输出 mock-first 方案 |
+| `jira-bug-fix` | 缺陷修复（主线 B） | Reference | 拉取 Jira 工单、源码定位、最小化修复与评论回填 |
+| `playwright-skill` | 浏览器底座 | Ready | 通用 MCP 浏览器操作、截图与冒烟验证 |
+| `auto-ui-explorer` | E2E 验收（Stage D） | Ready | 全模块 UI 探索与增量回归验证 |
 
 ---
 
