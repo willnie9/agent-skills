@@ -1,0 +1,36 @@
+{
+  "stage": "C",
+  "skill": "frontend-page-design",
+  "module": "clientList",
+  "timestamp": "2026-05-20T10:42:18.733Z",
+  "verdict": "pass",
+  "summary": {
+    "mode": "new",
+    "framework": "react",
+    "uiLib": "shadcn-ui",
+    "tsxFilesGenerated": 3,
+    "routesRegistered": 2,
+    "menuItemsAdded": 1,
+    "tscPassed": true,
+    "todoPermCount": 4,
+    "componentsUsed": ["DataTable", "Pagination", "Form", "Dialog", "Button"]
+  },
+  "issues": [
+    {
+      "type": "permission",
+      "location": "src/pages/<module>/Index.tsx",
+      "todo": "Replace 4 TODO(perm) placeholders once backend assigns final permission codes"
+    }
+  ],
+  "artifacts": {
+    "new": [
+      "src/pages/<module>/Index.tsx",
+      "src/pages/<module>/components/DetailDialog.tsx",
+      "src/pages/<module>/components/SearchForm.tsx"
+    ],
+    "modified": [
+      "src/router/<module>.tsx",
+      "src/components/layout/SidebarNav.tsx"
+    ]
+  }
+}

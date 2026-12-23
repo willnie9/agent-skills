@@ -1,0 +1,67 @@
+{
+  "$schema": "./schemas/project-config.schema.json",
+  "_description": "Project-level configuration so all skills discover project structure without hardcoding paths in SKILL.md.",
+  "_usage": "SKILL.md references <config.xxx> placeholders. Step 0 reads this file first and falls back to grep discovery if fields are missing.",
+  "project": {
+    "name": "your-project-name",
+    "displayName": "Your Project Display Name",
+    "framework": "react",
+    "uiLib": "shadcn-ui",
+    "styling": "tailwindcss",
+    "buildTool": "vite",
+    "packageManager": "pnpm"
+  },
+  "structure": {
+    "viewsDir": "src/pages",
+    "apiDir": "src/api",
+    "hooksDir": "src/hooks",
+    "componentsDir": "src/components",
+    "routerDir": "src/router",
+    "routerFiles": [
+      "src/router/index.tsx"
+    ],
+    "routerModuleFilePattern": "src/router/<module>.tsx",
+    "menuFile": "src/components/layout/SidebarNav.tsx",
+    "imgDirBase": "src/assets/images",
+    "envFile": ".env"
+  },
+  "conventions": {
+    "responseWrappers": ["ApiResponse", "PaginatedResponse"],
+    "httpClient": "apiClient",
+    "httpClientFile": "src/api/client.ts",
+    "commonTypesFile": "src/api/types.ts",
+    "routerMode": "browser",
+    "interfaceFileNaming": {
+      "types": "types.ts",
+      "api": "api.ts",
+      "mock": "mock.ts"
+    }
+  },
+  "commonComponents": {
+    "table": "DataTable",
+    "buttonClasses": {
+      "primary": "btn-primary",
+      "secondary": "btn-secondary"
+    },
+    "dialogWrapperPattern": "<module>-dialog"
+  },
+  "referencePages": {
+    "_description": "Reference pages in your project used by frontend-page-design Step 1 to match local coding style.",
+    "crudList": "src/pages/<your-module>/Index.tsx",
+    "detailDrawer": "src/pages/<your-module>/components/DetailDrawer.tsx",
+    "formDialog": "src/pages/<your-module>/components/CreateDialog.tsx"
+  },
+  "permission": {
+    "moduleCodeStrategy": "borrow",
+    "moduleCodeStrategyNote": "borrow=use fallback permission constant with TODO(perm) comment until backend assigns final code",
+    "todoTag": "TODO(perm):"
+  },
+  "figmaOutput": {
+    "_description": "Intermediate output directory for figma-to-code (defaults to skill's own output/ directory).",
+    "outDir": null
+  },
+  "test": {
+    "_description": "Configured in .claude/skills/playwright-skill/config/playwright-skill.config.json",
+    "_migrated_to": ".claude/skills/playwright-skill/config/playwright-skill.config.json"
+  }
+}

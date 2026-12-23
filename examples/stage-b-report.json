@@ -1,0 +1,22 @@
+{
+  "stage": "B",
+  "skill": "openapi-to-code",
+  "module": "clientList",
+  "timestamp": "2026-05-20T10:35:04.112Z",
+  "verdict": "pass",
+  "summary": {
+    "specSource": "https://api.example.com/openapi.json",
+    "endpoints": 5,
+    "typesGenerated": 8,
+    "mockEnabled": true
+  },
+  "issues": [],
+  "artifacts": {
+    "new": [
+      "src/api/clientList/types.ts",
+      "src/api/clientList/api.ts",
+      "src/api/clientList/mock.ts"
+    ],
+    "modified": []
+  }
+}
